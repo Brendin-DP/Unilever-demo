@@ -10,6 +10,9 @@ import { Input } from "@/components/ui/input";
 import { writeSession } from "@/lib/auth/session";
 
 export default function LoginPage() {
+  const allowedEmail = "testuser@unilever.com";
+  const allowedPassword = "password123";
+
   const router = useRouter();
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
@@ -21,6 +24,11 @@ export default function LoginPage() {
 
     if (!username.trim() || !password.trim()) {
       setError("Enter username and password to continue.");
+      return;
+    }
+
+    if (username.trim().toLowerCase() !== allowedEmail || password !== allowedPassword) {
+      setError("Invalid credentials. Use the provided test account.");
       return;
     }
 
